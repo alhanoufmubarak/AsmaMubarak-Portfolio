@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نضيد — Asma Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Tajawal:wght@300;400;500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #f7f3ee;
+      color: #2d2d2d;
+      overflow-x: hidden;
+      /* الخط المعماري الهندسي النظيف والممتاز */
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+    }
+    
+    /* 🛠️ الستايل الجديد والمحسن لشريط المسار العلوي ليصبح تفاعلياً ومطابقاً لكانفا */
+    .custom-breadcrumb {
+      padding: 50px 10% 20px;
+      display: flex;
+      justify-content: flex-start; 
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-family: 'Cinzel', 'Poppins', sans-serif;
+      letter-spacing: 2px;
+    }
+    .custom-breadcrumb a {
+      color: #7a5c45;
+      text-decoration: none;
+      opacity: 0.5;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    /* خط سفلي ناعم وتفاعلي عند مرور الماوس */
+    .custom-breadcrumb a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1px;
+      bottom: -2px;
+      left: 0;
+      background-color: #7a5c45;
+      transition: width 0.3s ease;
+    }
+    .custom-breadcrumb a:hover {
+      opacity: 1;
+      color: #7a5c45;
+    }
+    .custom-breadcrumb a:hover::after {
+      width: 100%;
+    }
+    .custom-breadcrumb span.separator {
+      color: #7a5c45;
+      opacity: 0.3;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+    .custom-breadcrumb span.active-page {
+      color: #7a5c45;
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* بقية تنسيقات الأقسام لضمان ثبات الهيكل مع الخط الجديد المحسن */
+    .main-project-hero { padding: 60px 10% 80px; text-align: center; }
+    .main-project-hero h1 { font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; font-size: 72px; color: #7a5c45; font-weight: 700; margin-bottom: 25px; }
+    .main-project-hero p { font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; font-size: 22px; color: #6e6e6e; max-width: 800px; margin: 0 auto; line-height: 1.9; font-weight: 400; }
+    .project-full-image { padding: 0 10% 100px; }
+    .project-full-image img { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 20px 45px rgba(0,0,0,0.02); }
+    .flex-project-section { padding: 120px 10%; display: flex; align-items: center; gap: 100px; }
+    .flex-project-section.bg-cream { background-color: #efe7dc; }
+    .flex-project-section.bg-sand { background-color: #f7f3ee; }
+    .section-text-block { flex: 1; text-align: right; }
+    .section-text-block h2 { font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; font-size: 38px; color: #7a5c45; margin-bottom: 25px; font-weight: 700; }
+    
+    /* تنسيق الحفاظ على ترتيب الأسطر في نصوص الكونسبت */
+    .section-text-block p { 
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; 
+      font-size: 19px; 
+      line-height: 1.9; 
+      color: #3d3d3d; 
+      font-weight: 400; 
+      white-space: pre-line; 
+    }
+    
+    .section-image-block { flex: 1.2; }
+    .section-image-block img { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 20px 45px rgba(0,0,0,0.03); }
+    .custom-project-footer { padding: 100px 10%; text-align: center; background-color: #efe7dc; border-top: 1px solid rgba(122, 92, 69, 0.1); }
+    .custom-project-footer h3 { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 4px; color: #7a5c45; font-weight: 500; }
+    .custom-project-footer p { font-family: 'Poppins', sans-serif; font-size: 12px; color: #6e6e6e; margin-top: 20px; opacity: 0.6; }
+
+    @media (max-width: 992px) {
+      .flex-project-section { flex-direction: column !important; gap: 50px; padding: 80px 8%; }
+      .main-project-hero h1 { font-size: 48px; }
+      .main-project-hero p { font-size: 18px; }
+      .section-text-block h2 { font-size: 28px; }
+      .section-text-block p { font-size: 17px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="custom-breadcrumb">
+    <a href="index.html">PORTFOLIO</a>
+    <span class="separator">/</span>
+    <a href="index.html#gallery">COURSES & PROJECTS</a>
+    <span class="separator">/</span>
+    <span class="active-page">نضيد</span>
+  </div>
+
+  <section class="main-project-hero">
+    <h1>نَـــــــــــــضِــــــــــــيـــــــد</h1>
+    <p>
+     مشروع معماري ثقافي مستوحى من أصالة الأرض وعراقتها، يجسّد هوية العمارة السعودية بأسلوب معاصر، ليكون منظومة متكاملة تجمع بين: مزرعة تمور منتجة، ووجهة سياحية وثقافية، وبيئة سكنية فاخرة.
+    </p>
+  </section>
+
+  <section class="project-full-image">
+    <img src="nadeed-board1.png" alt="لوحة مشروع نضيد">
+  </section>
+  
+  <section class="project-full-image">
+    <img src="nadeed-model.jpg" alt="مجسم مشروع نضيد">
+  </section>
+
+  <section class="flex-project-section bg-cream">
+    <div class="section-text-block">
+      <h2>الكونسبت المعماري</h2>
+      <p>مستوحى من مفهوم "النضيد" (تمر النخيل المتراص والمتلاحم). 
+تم تجريد هذه القيمة الثقافية هندسياً عبر مراحل ديناميكية:
+التجريد الهندسي: تحويل ثمرة التمر إلى شكل هندسي نقي (مُثمن الأضلاع).
+التكرار الحركي: تتابع الخلايا المثمنة كحبات التمر في العذق.
+التداخل الكتلي: تلاحم ثلاث كتل رئيسية (كتلتا البيت + كتلة الضيافة).
+النحت والتفريغ: خلق فناءات وممرات بينية تؤمن الإضاءة والخصوصية التامة</p>
+    </div>
+    <div class="section-image-block">
+      <img src="nadeed-concept.jpg" alt="فكرة مشروع نضيد">
+    </div>
+  </section>
+
+  <section class="flex-project-section bg-sand" style="flex-direction: row-reverse;">
+    <div class="section-text-block">
+      <h2>دراسة المجسم والكتل</h2>
+      <p>
+       تجسيد التصميم المعماري والتناغم الكتلي من خلال المجسم حيث يظهر بوضوح التداخل الهندسي المدروس للكتل المثمنة، وتوزيع الفناءات والممرات البينية (Voids) التي تحقق معالجات بيئية وتوفر الخصوصية التامة للفراغات
+      </p>
+    </div>
+    <div class="section-image-block">
+      <img src="nadeed-maquette.jpg" alt="موكيت مشروع نضيد">
+    </div>
+  </section>
+
+  <section class="flex-project-section bg-cream">
+    <div class="section-text-block">
+      <h2>المخططات الهندسية</h2>
+      <p>
+       تمت إضافة المخططات الهندسية وتطوير المساقط الأفقيّة بالكامل باستخدام برنامج الأوتوكاد (AutoCAD)؛ لتحويل الفكرة المعمارية التجريدية لمشروع 'نَضِيد' إلى حلول إنشائية وتصميمية دقيقة تلبي كافة الاحتياجات الوظيفية للمشروع
+      </p>
+    </div>
+    <div class="section-image-block">
+      <img src="nadeed-autocad.jpg" alt="مخططات الأوتوكاد لمشروع نضيد">
+    </div>
+  </section>
+
+  <footer class="custom-project-footer">
+    <h3>ASMA MUBARAK PORTFOLIO</h3>
+    <p>© 2026 — ALL RIGHTS RESERVED</p>
+  </footer>
+
+</body>
+</html>

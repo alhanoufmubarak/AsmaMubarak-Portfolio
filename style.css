@@ -1,0 +1,509 @@
+/* =========================
+   style.css
+========================= */
+:root{
+
+  --bg:#f7f3ee;
+  --cream:#efe7dc;
+  --sand:#d8c3a5;
+  --olive:#8b9a72;
+  --brown:#7a5c45;
+  --text:#2d2d2d;
+
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+
+  font-family:'Poppins', sans-serif;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  overflow-x:hidden;
+
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  min-height:100vh;
+  position:relative;
+  padding:40px 8%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:
+  radial-gradient(circle at top left,
+  rgba(255,255,255,0.08),
+  transparent 40%);
+}
+
+nav{
+  position:absolute;
+  top:30px;
+  width:84%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:10;
+}
+
+nav h1{
+  font-size:24px;
+  letter-spacing:5px;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+}
+
+.nav-links a{
+  color:var(--text);
+  text-decoration:none;
+  opacity:.7;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  opacity:1;
+}
+
+.hero-content{
+  z-index:2;
+}
+
+.hero-content h2{
+
+  font-size:120px;
+
+  line-height:1;
+
+  font-family:'Cinzel', serif;
+
+  font-weight:500;
+
+  letter-spacing:8px;
+
+  color:#7a5c45;
+
+}
+
+.subtitle{
+  margin-top:18px;
+  font-size:20px;
+  color:#bdbdbd;
+}
+
+.social-icons{
+  margin-top:35px;
+  display:flex;
+  gap:18px;
+}
+
+.social-icons a{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+    color:var(--text);
+  text-decoration:none;
+
+  transition:.4s;
+}
+
+.social-icons a:hover{
+  transform:translateY(-6px);
+  background:white;
+  color:black;
+}
+
+/* =========================
+   ABOUT (حجم صفحة كاملة ومنفصلة)
+========================= */
+.about-section {
+  min-height: 100vh;        /* يأخذ كامل ارتفاع الشاشة مثل الهيرو */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* يضع الكلام بالمنتصف عمودياً */
+  padding: 80px 8%;
+  background: var(--bg);
+}
+
+.about-container {
+  max-width: 900px;
+}
+
+.section-header {
+  margin-bottom: 25px;
+}
+
+.section-header span {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--brown);
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section-header h4 {
+  font-size: 52px;          /* نفس حجم خط عنوان الترويسات الكبيرة */
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.about-text {
+  font-size: 24px;          /* خط كبير وواضح وفخم لقراءة النبذة */
+  line-height: 1.8;
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-top: 15px;
+}
+
+/* =========================
+   GALLERY & PROJECTS
+========================= */
+.gallery {
+  min-height: 100vh;        /* يضمن أن القسم يبدأ في صفحة مستقلة ومريحة */
+  padding: 120px 8%;
+  background: var(--bg);
+}
+
+.gallery-title {
+  margin-bottom: 60px;
+}
+
+.gallery-title span {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--brown);
+  opacity: 0.8;
+}
+
+.gallery-title h3 {
+  font-size: 52px;
+  font-family: 'Cinzel', serif;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+.course {
+  margin-top: 40px;
+}
+
+.course-header {
+  margin-bottom: 35px;
+}
+
+.course-header h4 {
+  font-size: 32px;
+  font-family: 'Cinzel', serif;
+  color: var(--brown);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.course-header p {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* =========================
+   DETAILS
+========================= */
+
+.details{
+  padding:0 8% 140px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.detail-box{
+  padding:35px;
+  border-radius:28px;
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.detail-box h4{
+  margin-bottom:18px;
+  font-size:24px;
+}
+
+.detail-box p{
+  color:#c6c6c6;
+  line-height:2;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+  padding:100px 8%;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer h3{
+  font-size:42px;
+  margin-bottom:35px;
+}
+
+.footer-icons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.footer-icons a{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:rgb(0, 0, 0);
+  text-decoration:none;
+
+  transition:.4s;
+}
+
+.footer-icons a:hover{
+  background:rgb(124, 90, 57);
+  color:rgb(255, 255, 255);
+}
+
+.footer p{
+  color:#888;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+.fade-up{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.fade-up.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================
+   GLOW
+========================= */
+
+.cursor-glow{
+  width:300px;
+  height:300px;
+
+  background:rgba(255,255,255,.08);
+
+  border-radius:50%;
+
+  position:fixed;
+
+  filter:blur(90px);
+
+  transform:translate(-50%,-50%);
+
+  pointer-events:none;
+
+  z-index:-1;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+  .hero-content h2{
+    font-size:58px;
+  }
+
+  .about h3,
+  .gallery-title h3,
+  .footer h3{
+    font-size:40px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+}
+/* =========================
+   COURSES
+========================= */
+
+.course{
+
+  margin-top:100px;
+
+}
+
+.course-header{
+
+  margin-bottom:35px;
+
+}
+
+.course-header h4{
+
+  font-size:38px;
+
+  color:var(--brown);
+
+  margin-bottom:10px;
+
+}
+
+.course-header p{
+
+  color:#8f8f8f;
+
+  letter-spacing:1px;
+
+}
+
+.empty-box{
+
+  padding:50px;
+
+  border-radius:30px;
+
+  background:white;
+
+  border:1px dashed rgba(0,0,0,.1);
+
+}
+
+.empty-box p{
+
+  color:#9a9a9a;
+
+}/* ===================================================
+   🛠️ التنسيق النهائي: تصغير البوكس الأبيض ونقله لليسار
+====================================================== */
+
+/* 1. التحكم في حاوية الـ Grid لجعل محتواها يتجه بالكامل لليسار */
+.grid {
+    display: flex !important;
+    justify-content: flex-start !important; /* نقل البوكس الأبيض بالكامل لجهة اليسار */
+    width: 100% !important;
+    margin-top: 30px !important;
+}
+
+/* 2. إلغاء التنسيق الافتراضي الأزرق والخطوط عن الرابط المحيط */
+.card-link {
+    text-decoration: none !important;
+    color: inherit !important;
+    display: block !important;
+    /* تحديد الحجم الإجمالي للبطاقة ليكون أصغر وأنيق بحدود 45% من عرض الشاشة */
+    width: 100% !important;
+    max-width: 520px !important; 
+}
+
+/* 3. إعادة بناء البوكس الأبيض بحجم أصغر وملموم */
+.card {
+    background-color: #ffffff !important; /* المربع الأبيض النظيف */
+    padding: 24px !important; /* تقليل المسافات الداخلية لتصغير حجم البوكس */
+    border-radius: 16px !important; /* زوايا ناعمة متناسقة */
+    border: 1px solid rgba(0, 0, 0, 0.02) !important;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.02) !important;
+    
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important; /* تقليل الفراغات الداخلية بين الصورة والنص */
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+/* 4. تصغير أبعاد الصورة بشكل متناسق ومريح لمنع النزول لأسفل الشاشة */
+.card img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 280px !important; /* تقليل الارتفاع بشكل ملحوظ لضبط الحجم عند زوم 100% */
+    object-fit: cover !important; /* قص معماري ذكي وموزون للأبعاد */
+    border-radius: 10px !important;
+    display: block !important;
+}
+
+/* 5. ترتيب منطقة النصوص والمحاذاة داخل البوكس المصغر */
+.card-info {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    text-align: right !important; /* محاذاة عربية صحيحة جهة اليمين */
+}
+
+/* اسم المشروع "نضيد" بلون أسود دافئ وحجم أنيق */
+.card-info h4.arabic-title-main {
+    color: #2d2d2d !important; 
+    font-size: 22px !important; /* تصغير حجم الخط ليتناسب مع البوكس الجديد */
+    font-weight: 700 !important;
+    margin: 0 !important;
+    font-family: 'Alexandria', 'Noto Kufi Arabic', sans-serif !important;
+}
+
+/* الوصف العربي */
+.card-info p {
+    color: #555555 !important; 
+    font-size: 14px !important; /* تصغير حجم الخط ليكون ملموماً وقابلاً للقراءة السريعة */
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    font-family: 'Alexandria', 'Poppins', sans-serif !important;
+}
+
+/* 6. زر الانتقال "View Project ➔" */
+.card-info .view-project {
+    color: #7a5c45 !important; /* اللون البني الدافئ لهويتك المعمارية */
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    font-family: 'Poppins', sans-serif !important;
+    display: inline-block !important;
+    margin-top: 5px !important;
+    transition: color 0.2s ease !important;
+}
+
+/* حركة بسيطة عند مرور الماوس */
+.card:hover .view-project {
+    color: #2d2d2d !important;
+}
